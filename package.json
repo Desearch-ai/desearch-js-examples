@@ -2,9 +2,9 @@
   "name": "desearch-js-example",
   "version": "1.0.0",
   "type": "module",
-  "description": "Examples of using the desearch-js library to perform various types of searches using the Datura API.",
+  "description": "Desearch Search API and X Search examples for Node.js.",
   "scripts": {
-    "aiSearch": "node aiSearch.js",
+    "search": "node search.js",
     "basicTwitterSearch": "node basicTwitterSearch.js",
     "webLinksSearch": "node webLinksSearch.js",
     "twitterLinksSearch": "node twitterLinksSearch.js",
@@ -22,6 +22,6 @@
   "author": "Your Name",
   "license": "MIT",
   "dependencies": {
-    "desearch-js": "^0.0.9"
+    "desearch-js": "1.16.0"
   }
 }

@@ -1,121 +1,46 @@
-# Desearch JS Example
+# Desearch JavaScript examples
 
-This repository contains examples of using the `desearch-js` library to perform various types of searches using the Desearch API. The examples demonstrate how to perform AI searches, Twitter searches, web link searches, and more.
+Use the [Search API example](search.js) to find web pages and print matching passages. The [X Search example](basicTwitterSearch.js) finds posts by keyword and language.
 
-## Prerequisites
+## Setup
 
-- Node.js installed on your machine.
-- An API key for the Desearch service.
+Use the Node.js version in [`.nvmrc`](.nvmrc). From the root of this repository, install the locked dependencies.
 
-## Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/yourusername/desearch-js-example.git
+```sh
+npm ci
 ```
 
-2. Navigate to the project directory:
+Set `DESEARCH_API_KEY` in your shell. Keep your key out of the source files. In Bash or Zsh, enter it at the hidden prompt.
 
-```bash
-cd desearch-js-example
+```sh
+printf 'Desearch API key: ' && read -rs DESEARCH_API_KEY && export DESEARCH_API_KEY && printf '\n'
 ```
 
-## Prerequisites
+## Search API
 
-- Node.js installed on your machine (version 20.18.1).
-- An API key for the Desearch service.
+Each command sends a live request and prints JSON. Change the `query` in the linked file to try your own search.
 
-3. Install the dependencies:
+| Command | Example |
+| --- | --- |
+| `npm run search` | [Find pages about solar eclipses](search.js) and print titles, URLs and matching passages. |
+| `npm run webLinksSearch` | [Get just the URLs](webLinksSearch.js) by turning off highlights and selecting each result's URL. |
+| `npm run basicWebSearch` | [Limit results to NASA](basicWebSearch.js) with `include_domains`. |
 
-```bash
-npm install
-```
+## X Search
 
-## Usage
+| Command | Example |
+| --- | --- |
+| `npm run basicTwitterSearch` | [Find top posts in English](basicTwitterSearch.js) about space exploration. |
+| `npm run twitterLinksSearch` | [List URLs of recent posts](twitterLinksSearch.js) about astronomy. |
+| `npm run twitterByUrls` | [Look up posts by URL](twitterByUrls.js). |
+| `npm run twitterById` | [Look up a post by ID](twitterById.js). |
 
-Before running any of the scripts, ensure you have replaced `'your-api-key'` with your actual Desearch API key in the respective files.
-
-### AI Search
-
-The `AISearch.js` script demonstrates how to perform an AI search using the Desearch client.
-
-To run the AI Search script, use the following command:
-
-```bash
-npm run aiSearch
-```
-
-### Basic Twitter Search
-
-The `basicTwitterSearch.js` script shows how to perform a basic Twitter search with various filters.
-
-To run the Basic Twitter Search script, use the following command:
-
-```bash
-npm run basicTwitterSearch
-```
-
-### Web Links Search
-
-The `webLinksSearch.js` script performs a search for web links using the Desearch client.
-
-To run the Web Links Search script, use the following command:
-
-```bash
-npm run webLinksSearch
-```
-
-### Twitter Links Search
-
-The `twitterLinksSearch.js` script demonstrates how to search for Twitter posts.
-
-To run the Twitter Links Search script, use the following command:
-
-```bash
-npm run twitterLinksSearch
-```
-
-### Basic Web Search
-
-The `basicWebSearch.js` script shows how to perform a basic web search.
-
-To run the Basic Web Search script, use the following command:
-
-```bash
-npm run basicWebSearch
-```
-
-### Fetch Tweets by URLs 
-
-The `twitterByUrls.js` script shows how to perform a search for Tweets by URLs.
-
-To run the Fetch Tweets by URLs script, use the following command:
-
-```bash
-npm run twitterByUrls
-```
-
-
-### Fetch Tweets by ID 
-
-The `twitterById.js` script shows how to perform a search for Tweets by ID.
-
-To run the Fetch Tweets by ID script, use the following command:
-
-```bash
-npm run twitterById
-```
-
+The lookup examples use a [public NASA post](https://x.com/NASA/status/2136484613333627248). To try another post, replace the URL or the quoted ID in the corresponding file.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT
 
 ## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
-
-## Contact
-
-For any questions or support, please contact [your-email@example.com](mailto:your-email@example.com).
